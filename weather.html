@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather — Live Forecast</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="weather-style.css">
+<base target="_blank">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <!-- Error Overlay -->
+    <div class="error-overlay" id="errorOverlay" style="display: none;">
+      <i class="fas fa-exclamation-circle"></i>
+      <p id="errorMessage">Something went wrong</p>
+      <button class="retry-btn" onclick="retryFetch()">Try Again</button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <div class="search-input-wrapper">
+        <i class="fas fa-map-marker-alt"></i>
+        <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off">
+        <button class="search-btn" id="searchBtn" title="Search">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+      <button class="settings-btn" title="Settings">
+        <i class="fas fa-cog"></i>
+      </button>
+    </div>
+
+    <!-- Main Weather Card -->
+    <div class="weather-card" id="weatherCard">
+      <div class="weather-main">
+        <div class="location-info">
+          <h2 id="cityName">New York, US</h2>
+          <p id="currentDate">Monday, 20 May</p>
+        </div>
+        <div class="weather-display">
+          <div class="temp-section">
+            <span class="temp" id="temperature">24</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="weather-icon" id="weatherIcon">
+            <i class="fas fa-cloud-sun"></i>
+          </div>
+        </div>
+        <p class="condition" id="condition">Partly Cloudy</p>
+      </div>
+
+      <!-- Weather Details -->
+      <div class="weather-details" id="weatherDetails">
+        <div class="detail-item">
+          <i class="fas fa-tint"></i>
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value" id="humidity">60%</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-wind"></i>
+          <span class="detail-label">Wind</span>
+          <span class="detail-value" id="windSpeed">12 km/h</span>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-thermometer-half"></i>
+          <span class="detail-label">Feels like</span>
+          <span class="detail-value" id="feelsLike">26°C</span>
+        </div>
+        <div class="detail-item" id="pressureItem">
+          <i class="fas fa-tachometer-alt"></i>
+          <span class="detail-label">Pressure</span>
+          <span class="detail-value" id="pressure">1012 hPa</span>
+        </div>
+      </div>
+
+      <!-- Forecast -->
+      <div class="forecast-section">
+        <div class="forecast-header">
+          <span>5-Day Forecast</span>
+        </div>
+        <div class="forecast-row" id="forecastRow"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="weather.js"></script>
+</body>
+</html>
